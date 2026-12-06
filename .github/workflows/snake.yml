@@ -1,5 +1,4 @@
-
-name: Generate Pastel Snake ✨
+name: Generate snake
 
 on:
   schedule:
@@ -14,17 +13,15 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Generate Pastel Contribution Snake
-        uses: Platane/snk/svg-only@v3
+      - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?color_snake=#F5B8D0&color_dots=#29243F,#C5D9FF,#A5E6D5,#DDB8F0,#F5B8D0
+            dist/snake.svg?color_snake=#f472b6&color_dots=#efe6fd,#dccbf8,#c4b5fd,#a78bfa,#8b5cf6
+            dist/snake-dark.svg?color_snake=#f9a8d4&color_dots=#2a2540,#4c3d8f,#6d56c9,#a78bfa,#d8b4fe
 
-      - name: Publish to Output Branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+      - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
           build_dir: dist

@@ -1,17 +1,20 @@
 from PIL import Image, ImageDraw
 
-SIZE, RING = 600, 10
+# Pastel avatar: circular crop + soft pink-to-lavender ring.
+# Put your portrait at assets/avatar-raw.png, then run:  python make_avatar.py
+SIZE, RING = 600, 12
 im = Image.open("assets/avatar-raw.png").convert("RGBA")
 w, h = im.size
 s = min(w, h)
 im = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2)).resize((SIZE, SIZE))
 
+c1, c2 = (249, 168, 212), (167, 139, 250)          # pink -> lavender
 ring = Image.new("RGBA", (SIZE, SIZE))
 px = ring.load()
 for x in range(SIZE):
     for y in range(SIZE):
         t = (x + y) / (2 * SIZE)
-        px[x, y] = (int(168 + (34 - 168) * t), int(85 + (211 - 85) * t), int(247 + (238 - 247) * t), 255)
+        px[x, y] = tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3)) + (255,)
 
 mask_out = Image.new("L", (SIZE, SIZE), 0)
 ImageDraw.Draw(mask_out).ellipse((0, 0, SIZE - 1, SIZE - 1), fill=255)
